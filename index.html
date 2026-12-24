@@ -153,6 +153,21 @@ body.is-playing .hero-logo{animation:beat 1s ease-in-out infinite}
 .hero-logo{width:min(96%,500px);aspect-ratio:1;justify-self:center;align-self:center}
 .hero-logo img,.hero-logo img[src]{width:88%;height:auto}
 .hero-logo:before{width:95%}.hero-logo:after{width:100%}
+#legal{padding-top:30px;padding-bottom:30px;font-size:14px;line-height:1.7}
+#legal details{border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(8,13,27,.75);scroll-margin-top:20px}
+#legal summary{cursor:pointer;font-weight:700}#legal a{color:var(--cyan)}#legal mark{background:none;color:#ff9a4d;font-weight:700}
+.player .np-box{width:100%;max-width:100%;min-width:0;margin:14px 0 0;box-sizing:border-box;flex:none}
+.player>div{min-width:0}
+#shroom{display:block;margin:18px auto 0;background:none;border:0;font-size:22px;cursor:pointer;opacity:.55;transition:.25s}
+#shroom:hover,#shroom:focus-visible{opacity:1;transform:scale(1.35) rotate(-10deg)}
+#trip{position:fixed;inset:-50%;pointer-events:none;z-index:99;opacity:0;visibility:hidden;transition:opacity 1.5s,visibility 1.5s;mix-blend-mode:color;background:conic-gradient(#ff00c8,#ffe600,#00ff85,#00c8ff,#8a2bff,#ff00c8)}
+html.trip #trip{opacity:.45;visibility:visible;animation:swirl 14s linear infinite}
+html.trip :is(.topline,header,section,footer,#smoke){animation:hue 8s linear infinite}
+html.trip :is(h1,h2,.hero-logo img,.genre,.slot,.rr-card){animation:wobble 4s ease-in-out infinite}
+html.trip{overflow-x:hidden}
+@keyframes swirl{to{transform:rotate(360deg)}}
+@keyframes hue{from{filter:hue-rotate(0deg) saturate(1.8)}to{filter:hue-rotate(360deg) saturate(1.8)}}
+@keyframes wobble{33%{transform:skewX(3deg) scale(1.03)}66%{transform:skewX(-3deg) scale(.98) rotate(-1deg)}}
 </style>
 </head>
 <body>
@@ -170,7 +185,7 @@ body.is-playing .hero-logo{animation:beat 1s ease-in-out infinite}
 <section class="hero wrap" id="home"><div class="hero-grid">
 <div><div class="eyebrow">Una radio · mille vibrazioni</div><h1>LA TUA<br><span>MUSICA.</span></h1>
 <p class="hero-copy">Una radio fatta da amici, per chi ama scoprire. Funk, disco, jazz, soul, ritmi brasiliani, world music, indie e notti elettroniche. Selezioni vere, personalità diverse, una sola grande frequenza.</p>
-<div class="player" id="listen"><div><div class="player-label">● RADIO RUMBA · LIVE STREAM</div><div class="player-title">Entra nel mondo Rumba</div><div class="player-sub">Premi play, alza il volume e resta con noi.</div><div class="player-status"><i class="dot" id="statusDot"></i><span id="statusText">PRONTO · IN ATTESA DI PLAY</span></div><div class="player-error" id="playerError">Stream non disponibile. <a href="https://radio.radiorumba.it/public/radio_rumba" target="_blank" rel="noopener">Apri il player AzuraCast</a>.</div></div>
+<div class="player" id="listen"><div><div class="player-label">● RADIO RUMBA · LIVE STREAM</div><div class="player-title">Entra nel mondo Rumba</div><div class="player-sub">Premi play, alza il volume e resta con noi.</div><div class="player-status"><i class="dot" id="statusDot"></i><span id="statusText">PRONTO · IN ATTESA DI PLAY</span></div><div class="now-playing np-box" aria-label="Brano attualmente in onda"><span class="now-playing-label">♫ IN ONDA</span><div class="now-playing-window"><div class="now-playing-track" id="nowPlayingCopy"></div></div></div><div class="player-error" id="playerError">Stream non disponibile. <a href="https://radio.radiorumba.it/public/radio_rumba" target="_blank" rel="noopener">Apri il player AzuraCast</a>.</div></div>
 <button class="play" id="playButton" aria-label="Play radio"><svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
 <audio id="radioAudio" preload="none"><source src="https://radio.radiorumba.it/listen/radio_rumba/radio.mp3" type="audio/mpeg"></audio>
 <div class="platforms"><a class="platform" href="https://tunein.com/" target="_blank" rel="noopener"><span class="symbol">T</span><span><small>Ascoltaci anche su</small><strong>TuneIn Radio</strong><em>Inserimento in arrivo</em></span></a><a class="platform" href="https://radio.garden/" target="_blank" rel="noopener"><span class="symbol">◎</span><span><small>Esplora il mondo su</small><strong>Radio Garden</strong><em>Inserimento in arrivo</em></span></a></div>
@@ -191,7 +206,30 @@ body.is-playing .hero-logo{animation:beat 1s ease-in-out infinite}
 <section class="section" id="about"><div class="wrap about"><div><div class="kicker">04 / Chi siamo</div><h2>FATTA DA AMICI.<br>UNITI DALLA MUSICA.</h2></div><div><p>RADIO RUMBA è una web radio indipendente e amatoriale, nata per condividere musica, scoperte e selezioni personali. Niente classifiche da inseguire: solo il piacere di scegliere cosa mettere in onda e farlo ascoltare.</p><div class="about-note" style="margin-top:23px">Una piccola radio, tanti gusti diversi, un unico flusso. Broadcasting 24/7.</div></div></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="contact"><div><div class="kicker">05 / Resta in contatto</div><h2>HAI BUONA<br>MUSICA?</h2><p>Hai una selezione, un'idea per un programma o vuoi unirti alla nostra crew? Scrivici.</p></div><a href="mailto:info@radiorumba.it">info@radiorumba.it ↗</a></div></div></section>
 </main>
-<footer><div class="wrap"><div><div class="foot-brand">RADIO RUMBA</div><div>Independent amateur web radio · Made by friends</div></div><div>© <span id="year"></span> RADIO RUMBA · LA TUA MUSICA</div></div></footer>
+<section id="legal" class="wrap">
+<h3>Informazioni legali</h3>
+<details id="privacy"><summary>Privacy policy</summary>
+<p>Informativa ai sensi dell’art. 13 del Regolamento (UE) 2016/679 (GDPR).</p>
+<p><b>Titolare:</b> <mark>[NOME E COGNOME]</mark>, Firenze. Contatto: <a href="mailto:info@radiorumba.it">info@radiorumba.it</a>.</p>
+<p><b>Dati trattati:</b> dati tecnici di navigazione e ascolto (indirizzo IP, browser o dispositivo, data, ora e durata del collegamento), registrati dai server del sito e dello streaming (AzuraCast); indirizzo email e contenuto dei messaggi che ci invii.</p>
+<p><b>Finalità e basi giuridiche:</b> far funzionare e proteggere sito e streaming, e produrre statistiche di ascolto (legittimo interesse, art. 6.1.f); rispondere ai messaggi (riscontro a una tua richiesta, art. 6.1.b e f); adempiere a obblighi di legge (art. 6.1.c).</p>
+<p><b>Conservazione:</b> log tecnici per <mark>[NUMERO]</mark> giorni; email per il tempo necessario a rispondere e comunque non oltre 12 mesi, salvo obblighi di legge.</p>
+<p><b>Destinatari:</b> <mark>[FORNITORE DI HOSTING E SERVER]</mark>, il fornitore della posta e Google per i caratteri tipografici (Google Fonts), che riceve il tuo indirizzo IP. Google può trattare dati negli Stati Uniti, nell’ambito dell’EU-US Data Privacy Framework. Non vendiamo dati e non facciamo profilazione.</p>
+<p><b>Conferimento:</b> i dati tecnici sono necessari per navigare e ascoltare; scriverci è facoltativo.</p>
+<p><b>I tuoi diritti:</b> puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità, e opporti al trattamento (artt. 15-22 GDPR) scrivendo al titolare. Puoi presentare reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+</details>
+<details id="cookie"><summary>Cookie policy</summary>
+<p>Questo sito non usa cookie di profilazione, pubblicitari o statistici di terze parti, per questo non mostra un banner. Possono essere usati solo strumenti tecnici necessari al funzionamento del sito e del player.</p>
+<p>I collegamenti a siti esterni (TuneIn, Radio Garden, player AzuraCast) aprono pagine con le proprie informative. Puoi gestire o cancellare i cookie dalle impostazioni del browser.</p>
+</details>
+<details id="note"><summary>Note legali</summary>
+<p>RADIO RUMBA è una web radio amatoriale, senza scopo di lucro, senza pubblicità né sponsor, curata da <mark>[NOME E COGNOME]</mark>. Non è una testata giornalistica: non ha periodicità ai sensi della legge n. 62/2001.</p>
+<p>Fino al rilascio delle licenze trasmettiamo musica royalty free CC0.</p>
+<p>Nome, logo, testi e grafica del sito non possono essere riutilizzati senza permesso. I diritti sui brani restano dei rispettivi titolari. Per segnalazioni scrivi a <a href="mailto:info@radiorumba.it">info@radiorumba.it</a>.</p>
+</details>
+<p class="legal-links">Aggiornato il 24 dicembre 2026</p>
+</section>
+<footer><div class="wrap"><div><div class="foot-brand">RADIO RUMBA</div><div>Independent amateur web radio · Made by friends</div></div><div>© <span id="year"></span> RADIO RUMBA · LA TUA MUSICA<br><a href="#privacy">Privacy</a> · <a href="#cookie">Cookie</a> · <a href="#note">Note legali</a></div></div><button id="shroom" type="button" aria-label="Sorpresa: effetto psichedelico" aria-pressed="false">🍄</button></footer>
 <script>
 const audio=document.getElementById('radioAudio'),btn=document.getElementById('playButton'),icon=document.getElementById('playIcon'),dot=document.getElementById('statusDot'),statusText=document.getElementById('statusText'),error=document.getElementById('playerError');
 const playPath='<path d="M8 5v14l11-7z"/>',pausePath='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
@@ -276,7 +314,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   });
 
   /* Fumo: regolare qui quantità, densità e velocità */
-  const QUANTO=38, DENSITA=0.3, VELOCITA=1;
+  const QUANTO=38, DENSITA=0.6, VELOCITA=1;
   const cv=document.getElementById('smoke'),x=cv.getContext('2d');
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sprite=rgb=>{
@@ -324,6 +362,23 @@ document.getElementById('year').textContent=new Date().getFullYear();
   }
   addEventListener('resize',resize);resize();
   if(!still)requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(()=>{const o=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.matches('#legal details')){d.open=true;d.scrollIntoView();}};
+addEventListener('hashchange',o);o();
+document.querySelectorAll('footer a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setTimeout(o)));})();
+</script>
+<div id="trip" aria-hidden="true"></div>
+<script>
+(()=>{
+  const from=document.getElementById('nowPlayingTrack'),to=document.getElementById('nowPlayingCopy');
+  const copy=()=>to.innerHTML=from.innerHTML;copy();
+  new MutationObserver(copy).observe(from,{childList:true,subtree:true,characterData:true});
+  const b=document.getElementById('shroom');let t;
+  const set=on=>{document.documentElement.classList.toggle('trip',on);b.setAttribute('aria-pressed',on);clearTimeout(t);if(on)t=setTimeout(()=>set(false),20000);};
+  b.addEventListener('click',()=>set(!document.documentElement.classList.contains('trip')));
+  addEventListener('keydown',e=>e.key==='Escape'&&set(false));
 })();
 </script>
 </body></html>

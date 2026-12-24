@@ -276,7 +276,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   });
 
   /* Fumo: regolare qui quantità, densità e velocità */
-  const QUANTO=38, DENSITA=0.6, VELOCITA=1;
+  const QUANTO=38, DENSITA=0.3, VELOCITA=1;
   const cv=document.getElementById('smoke'),x=cv.getContext('2d');
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sprite=rgb=>{

@@ -115,12 +115,51 @@ header{position:relative;z-index:5;background:rgba(7,11,22,.86);backdrop-filter:
 }
 @media(prefers-reduced-motion:reduce){.now-playing-track{animation:none}}
 
+
+/* FUMO DA CLUB + REAZIONI */
+#smoke{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.navlinks a,.nav-cta,.play,.platform,.genre,.slot,#djs .rr-card,.hero-logo img,.brand img,h2,.foot-brand,.contact a{transition:transform .25s,box-shadow .25s,border-color .25s,text-shadow .25s,color .25s,filter .25s,background-color .25s}
+.navlinks a{position:relative}
+.navlinks a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:linear-gradient(90deg,var(--pink),var(--cyan));box-shadow:0 0 10px var(--pink);transform:scaleX(0);transition:transform .25s}
+.navlinks a:hover,.navlinks a:focus-visible{color:#fff;text-shadow:var(--glow)}
+.navlinks a:hover::after,.navlinks a:focus-visible::after{transform:scaleX(1)}
+.genre,.slot,#djs .rr-card{position:relative}
+.genre::before,.slot::before,#djs .rr-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(230px circle at var(--mx,50%) var(--my,50%),rgba(255,120,200,.22),transparent 70%)}
+.genre:hover::before,.slot:hover::before,#djs .rr-card:hover::before{opacity:1}
+@media(hover:hover){
+.nav-cta:hover{transform:translateY(-2px) scale(1.05);box-shadow:var(--glow);filter:brightness(1.2)}
+.play:hover{transform:scale(1.12) rotate(4deg);box-shadow:0 0 18px var(--pink),0 0 50px rgba(255,79,184,.6)}
+.platform:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 0 22px rgba(85,234,255,.35)}
+.genre:hover{transform:translateY(-6px);border-color:var(--pink);box-shadow:0 10px 30px rgba(255,79,184,.3)}
+.genre:hover b{text-shadow:var(--glow)}
+.slot:hover{transform:translateX(8px);border-color:var(--cyan);box-shadow:-6px 0 24px rgba(85,234,255,.3)}
+#djs .rr-card:hover{transform:translateY(-8px);box-shadow:0 0 30px color-mix(in srgb,var(--dj-color),transparent 50%)}
+#djs .rr-card:hover .rr-avatar{animation:spin .8s ease}
+#djs .rr-card:hover .rr-bar i.on{animation:eq .7s ease-in-out infinite alternate}
+.brand:hover img{transform:rotate(-8deg) scale(1.08);filter:drop-shadow(0 0 12px var(--pink))}
+.hero-logo img:hover{transform:scale(1.04) rotate(1.5deg);filter:drop-shadow(0 0 28px var(--pink))}
+h2:hover{text-shadow:var(--glow);animation:neon .5s linear}
+.foot-brand:hover,.contact a:hover{text-shadow:var(--glow);transform:translateY(-2px)}
+}
+#djs .rr-bar i:nth-child(2){animation-delay:.1s!important}#djs .rr-bar i:nth-child(3){animation-delay:.2s!important}#djs .rr-bar i:nth-child(4){animation-delay:.3s!important}#djs .rr-bar i:nth-child(5){animation-delay:.4s!important}
+.ticker:hover{color:#fff;text-shadow:var(--glow)}
+body.is-playing .hero-logo{animation:beat 1s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes eq{to{transform:scaleY(1.9);filter:brightness(1.35)}}
+@keyframes neon{20%,60%{opacity:.55}40%,80%{opacity:1}}
+@keyframes beat{50%{transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* logo intero: cerchi dentro il loro spazio */
+.hero-logo{width:min(96%,500px);aspect-ratio:1;justify-self:center;align-self:center}
+.hero-logo img,.hero-logo img[src]{width:88%;height:auto}
+.hero-logo:before{width:95%}.hero-logo:after{width:100%}
 </style>
 </head>
 <body>
+<canvas id="smoke" aria-hidden="true"></canvas>
 <div class="topline"><div class="wrap"><div>Independent music radio · Streaming 24/7</div><div class="license">WEB RADIO AMATORIALE <b>·</b> LICENZA N. <b>[DA DEFINIRE]</b></div></div></div>
 <header><div class="wrap nav">
-<a class="brand" href="#home"><img src="logo.jpg" alt="Logo RADIO RUMBA"><span class="brandword">RADIO <span>RUMBA</span><small>LA TUA MUSICA · WEB RADIO</small></span></a>
+<a class="brand" href="#home"><img src="logo.jpg" alt=""><span class="brandword">RADIO <span>RUMBA</span><small>LA TUA MUSICA · WEB RADIO</small></span></a>
 <nav class="navlinks"><a href="#home">Home</a><a href="#sound">Musica</a><a href="#schedule">Palinsesto</a><a href="#djs">I DJ</a><a href="#about">Chi siamo</a><a href="#contact">Contatti</a></nav>
 <div class="nav-actions">
 <a class="nav-cta" href="#listen">▶ Ascolta live</a>
@@ -136,7 +175,7 @@ header{position:relative;z-index:5;background:rgba(7,11,22,.86);backdrop-filter:
 <audio id="radioAudio" preload="none"><source src="https://radio.radiorumba.it/listen/radio_rumba/radio.mp3" type="audio/mpeg"></audio>
 <div class="platforms"><a class="platform" href="https://tunein.com/" target="_blank" rel="noopener"><span class="symbol">T</span><span><small>Ascoltaci anche su</small><strong>TuneIn Radio</strong><em>Inserimento in arrivo</em></span></a><a class="platform" href="https://radio.garden/" target="_blank" rel="noopener"><span class="symbol">◎</span><span><small>Esplora il mondo su</small><strong>Radio Garden</strong><em>Inserimento in arrivo</em></span></a></div>
 </div>
-<div class="hero-logo"><img src="logo.jpg" alt="RADIO RUMBA — Web Radio, la tua musica"></div>
+<div class="hero-logo"><img src="logo.jpg" alt=""></div>
 </div></section>
 <div class="ticker">✦ FUNK ✦ DISCO ✦ JAZZ ✦ SOUL ✦ BRAZILIAN ✦ WORLD MUSIC ✦ INDIE ROCK ✦ ITALO DISCO ✦ HOUSE ✦ GOOD VIBRATIONS ✦</div>
 <section class="section" id="sound"><div class="wrap"><div class="section-head"><div><div class="kicker">01 / Il nostro suono</div><h2>UN MONDO DI<br>BUONA MUSICA.</h2></div><p class="section-intro">Niente algoritmi che scelgono al posto nostro. Ogni DJ porta in onda il proprio gusto, le proprie scoperte e i propri dischi del cuore.</p></div>
@@ -150,7 +189,7 @@ header{position:relative;z-index:5;background:rgba(7,11,22,.86);backdrop-filter:
 <div class="rr-grid" id="rr-grid"></div>
 </div></section>
 <section class="section" id="about"><div class="wrap about"><div><div class="kicker">04 / Chi siamo</div><h2>FATTA DA AMICI.<br>UNITI DALLA MUSICA.</h2></div><div><p>RADIO RUMBA è una web radio indipendente e amatoriale, nata per condividere musica, scoperte e selezioni personali. Niente classifiche da inseguire: solo il piacere di scegliere cosa mettere in onda e farlo ascoltare.</p><div class="about-note" style="margin-top:23px">Una piccola radio, tanti gusti diversi, un unico flusso. Broadcasting 24/7.</div></div></div></section>
-<section class="section" id="contact"><div class="wrap"><div class="contact"><div><div class="kicker">05 / Resta in contatto</div><h2>HAI BUONA<br>MUSICA?</h2><p>Hai una selezione, un'idea per un programma o vuoi unirti alla nostra crew? Scrivici.</p></div><a href="mailto:">CONTATTI IN ARRIVO ↗</a></div></div></section>
+<section class="section" id="contact"><div class="wrap"><div class="contact"><div><div class="kicker">05 / Resta in contatto</div><h2>HAI BUONA<br>MUSICA?</h2><p>Hai una selezione, un'idea per un programma o vuoi unirti alla nostra crew? Scrivici.</p></div><a href="mailto:info@radiorumba.it">info@radiorumba.it ↗</a></div></div></section>
 </main>
 <footer><div class="wrap"><div><div class="foot-brand">RADIO RUMBA</div><div>Independent amateur web radio · Made by friends</div></div><div>© <span id="year"></span> RADIO RUMBA · LA TUA MUSICA</div></div></footer>
 <script>
@@ -223,4 +262,68 @@ document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
 
+<script>
+(() => {
+  const a=document.getElementById('radioAudio');
+  a.addEventListener('playing',()=>document.body.classList.add('is-playing'));
+  ['pause','error'].forEach(e=>a.addEventListener(e,()=>document.body.classList.remove('is-playing')));
+  document.addEventListener('pointermove',e=>{
+    const c=e.target.closest&&e.target.closest('.genre,.slot,.rr-card');
+    if(!c)return;
+    const r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',e.clientX-r.left+'px');
+    c.style.setProperty('--my',e.clientY-r.top+'px');
+  });
+
+  /* Fumo: regolare qui quantità, densità e velocità */
+  const QUANTO=38, DENSITA=0.6, VELOCITA=1;
+  const cv=document.getElementById('smoke'),x=cv.getContext('2d');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sprite=rgb=>{
+    const c=document.createElement('canvas');c.width=c.height=256;
+    const g=c.getContext('2d');
+    for(let i=0;i<45;i++){
+      const an=Math.random()*6.28,d=Math.random()*70,px=128+Math.cos(an)*d,py=128+Math.sin(an)*d,r=18+Math.random()*38;
+      const gr=g.createRadialGradient(px,py,0,px,py,r);
+      gr.addColorStop(0,'rgba('+rgb+',.09)');gr.addColorStop(1,'rgba('+rgb+',0)');
+      g.fillStyle=gr;g.fillRect(0,0,256,256);
+    }
+    return c;
+  };
+  const sprites=['214,206,224','214,206,224','255,170,215','160,215,235'].map(sprite);
+  let W,H,p=[],last=0;
+  const nuovo=start=>({
+    x:Math.random()*W, y:start?Math.random()*H:H+150,
+    s:140+Math.random()*220, v:7+Math.random()*13,
+    f:Math.random()*6.28, rot:Math.random()*6.28, vr:(Math.random()-.5)*.12,
+    o:.25+Math.random()*.3, img:sprites[Math.random()*sprites.length|0]
+  });
+  function resize(){
+    const w=innerWidth,h=innerHeight;
+    const changed=w!==W;
+    W=w;H=h;cv.width=w/2;cv.height=h/2;x.setTransform(.5,0,0,.5,0,0);
+    if(changed)p=Array.from({length:w<650?QUANTO*.55|0:QUANTO},()=>nuovo(true));
+    if(still)draw(0);
+  }
+  function draw(dt){
+    x.clearRect(0,0,W,H);
+    p.forEach((q,i)=>{
+      q.y-=q.v*VELOCITA*dt;q.f+=dt*.35;q.x+=Math.sin(q.f)*14*dt;q.rot+=q.vr*dt;
+      const size=q.s*(1+(1-q.y/H)*.9);
+      if(q.y<-size){p[i]=nuovo(false);return;}
+      x.save();x.translate(q.x,q.y);x.rotate(q.rot);
+      x.globalAlpha=Math.max(0,Math.min(1,q.o*DENSITA*(.45+.55*q.y/H)));
+      x.drawImage(q.img,-size,-size*.7,size*2,size*1.4);
+      x.restore();
+    });
+  }
+  function loop(t){
+    requestAnimationFrame(loop);
+    if(t-last<33)return;
+    draw(Math.min((t-last)/1000,.1));last=t;
+  }
+  addEventListener('resize',resize);resize();
+  if(!still)requestAnimationFrame(loop);
+})();
+</script>
 </body></html>
